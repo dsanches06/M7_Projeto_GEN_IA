@@ -1,19 +1,6 @@
 /**
  * Mapeia campos de entrada normalizando entre snake_case e camelCase
  * Útil para aceitar ambos os padrões de nomeação de API/frontend
- *
- * @param {Object} data - Objeto com dados brutos
- * @param {Object} fieldMap - Mapeamento { snake_case: 'camelCase' }
- * @returns {Object} Objeto normalizado com snake_case, usando camelCase como fallback
- *
- * @example
- * const mapped = normalizeFields(req.body, {
- *   user_id: 'userId',
- *   is_read: 'isRead',
- *   sent_at: 'sentAt'
- * });
- * // Se req.body = { userId: 1, isRead: true }
- * // Retorna { user_id: 1, is_read: true, sent_at: undefined }
  */
 export function normalizeFields(data = {}, fieldMap = {}) {
   const result = {};
