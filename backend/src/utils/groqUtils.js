@@ -1,6 +1,6 @@
 export const MODEL_QUEUE = [
-  "openai/gpt-oss-120b",
   "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b",
 ];
 
 // Nível de esforço de raciocínio para modelos OpenAI na Groq (low | medium | high).
