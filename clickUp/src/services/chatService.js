@@ -66,6 +66,7 @@ class ChatService extends BaseService {
       const reader  = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "", event = null, data = "";
+      let receivedTerminalEvent = false;
 
       const flush = () => {
         if (!event) return;
@@ -77,9 +78,11 @@ class ChatService extends BaseService {
             if (parsed?.text) onChunk(parsed.text);
 
           } else if (event === "done") {
+            receivedTerminalEvent = true;
             if (onDone) onDone(parsed);
 
           } else if (event === "provider_error") {
+            receivedTerminalEvent = true;
             if (onDone)
               onDone({
                 ...parsed,
@@ -89,6 +92,7 @@ class ChatService extends BaseService {
 
           } else if (event === "error") {
             // Generic server-side error event
+            receivedTerminalEvent = true;
             if (onDone)
               onDone({
                 success:     false,
@@ -133,6 +137,16 @@ class ChatService extends BaseService {
           else if (line.trim() === "")        flush();
         }
         flush();
+      }
+
+      if (!receivedTerminalEvent && onDone) {
+        onDone({
+          success: false,
+          providerError: false,
+          errorType: "INCOMPLETE_STREAM",
+          message:
+            "A ligação terminou antes da confirmação da ação. Verifique o resultado antes de tentar novamente.",
+        });
       }
 
     } catch (err) {

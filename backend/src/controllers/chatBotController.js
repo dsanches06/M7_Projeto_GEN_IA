@@ -428,12 +428,11 @@ export const sendMessageToBotStream = async (req, res) => {
 
   try {
     const requestBody = req.body && typeof req.body === "object" ? req.body : {};
-    let { message, conversationHistory, conversationId, user_id } = requestBody;
+    let { message, conversationId, user_id } = requestBody;
 
     if (typeof message === "object" && message !== null) {
       const nested = message;
       message = nested.message ?? JSON.stringify(nested);
-      conversationHistory = conversationHistory?.length ? conversationHistory : nested.conversationHistory;
       conversationId = conversationId ?? nested.conversationId;
       user_id = user_id ?? nested.user_id;
     }
@@ -445,7 +444,7 @@ export const sendMessageToBotStream = async (req, res) => {
 
     const userMessage = String(message).trim();
     actualConversationId = conversationId ? Number(conversationId) : null;
-    let resolvedHistory = conversationHistory || [];
+    let resolvedHistory = [];
 
     if (actualConversationId) {
       const existing = await getConversationById(actualConversationId);
@@ -453,10 +452,8 @@ export const sendMessageToBotStream = async (req, res) => {
         return res
           .status(404)
           .json({ success: false, error: "Conversation não encontrada" });
-      if (!resolvedHistory.length) {
-        const rows = await getChatHistoryByConversationId(actualConversationId);
-        resolvedHistory = buildConversationHistory(rows);
-      }
+      const rows = await getChatHistoryByConversationId(actualConversationId);
+      resolvedHistory = buildConversationHistory(rows);
     } else {
       const title =
         userMessage.length > 50
