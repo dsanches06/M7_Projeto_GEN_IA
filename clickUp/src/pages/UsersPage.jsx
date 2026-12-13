@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { getBackendUrl } from "@/services/BaseService.js";
 import { STATUS_ID_TO_NAME } from "@/services/taskService.js";
 import TrophySpin from "@/components/ui/TrophySpin";
@@ -46,8 +46,9 @@ function StatCard({ label, value, icon, filter, currentFilter, onFilter, classNa
   );
 }
 
-export default function UsersPage({ refreshKey = 0, openUserId = null, onUserViewing = () => {} }) {
+export default function UsersPage({ refreshKey = 0, onUserViewing = () => {} }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [users,              setUsers]               = useState([]);
   const [loading,            setLoading]             = useState(true);
   const [error,              setError]               = useState(null);
@@ -88,14 +89,6 @@ export default function UsersPage({ refreshKey = 0, openUserId = null, onUserVie
 
   // location.key muda a cada navigate (mesmo para o mesmo path), garantindo reload após ações do bot
   useEffect(() => { loadUsers(); }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (!openUserId || users.length === 0) return;
-    const targetUser = users.find((u) => u.id === openUserId);
-    if (targetUser) {
-      setActiveDash(targetUser);
-    }
-  }, [openUserId, users]);
 
   // Refresh user dashboard tasks when viewing a user
   const refreshUserTasks = async (userId) => {
@@ -227,6 +220,7 @@ export default function UsersPage({ refreshKey = 0, openUserId = null, onUserVie
         onBack={() => {
           setActiveDash(null);
           onUserViewing(null);
+          navigate("/dashboard");
         }}
         refreshKey={refreshKey}
       />
