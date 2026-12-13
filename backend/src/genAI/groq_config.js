@@ -299,11 +299,11 @@ function createThinkTagFilter(onChunk) {
 
 // ── createGroqChat ─────────────────────────────────────────────────────────
 // Creates a stateful chat session (used by BaseChatProcessor agentic loop).
-export const createGroqChat = (tools, history = [], includeTagMap = false) => {
+export const createGroqChat = (tools, history = [], tags = []) => {
   try {
     // For Groq, we need to maintain conversation history manually
     const conversationHistory = [
-      { role: "system", content: createSystemPrompt(includeTagMap) },
+      { role: "system", content: createSystemPrompt(tags) },
       ...history,
     ];
 

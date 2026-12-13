@@ -1,5 +1,10 @@
 import { BaseChatProcessor } from "../models/BaseChatProcessor.js";
-import { taskService, tagTaskService, taskAssigneesService } from "../services/index.js";
+import {
+  taskService,
+  tagTaskService,
+  taskAssigneesService,
+  tagService,
+} from "../services/index.js";
 
 import {
   ALL_FUNCTION_DECLARATIONS,
@@ -78,6 +83,11 @@ class ChatProcessor extends BaseChatProcessor {
         get_user_by_name: getUserByName,
       },
     });
+  }
+
+  async createChat(tools, history, includeTagMap = false) {
+    const tags = includeTagMap ? await tagService.getAllTags() : [];
+    return super.createChat(tools, history, tags);
   }
 }
 

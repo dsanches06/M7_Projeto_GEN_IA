@@ -13,8 +13,8 @@ export class BaseChatProcessor {
     this.functionHandlers = functionHandlers;
   }
 
-  async createChat(tools, history, includeTagMap = false) {
-    return createGroqChat(tools, history, includeTagMap);
+  async createChat(tools, history, tags = []) {
+    return createGroqChat(tools, history, tags);
   }
 
   // Return a tool config that hides tag-related capabilities when not requested.

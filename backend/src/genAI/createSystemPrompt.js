@@ -1,4 +1,6 @@
-export default function createSystemPrompt(includeTagMap = false) {
+export default function createSystemPrompt(tags = []) {
+  const includeTagMap = Array.isArray(tags) && tags.length > 0;
+
   return `És o ClickBot, assistente de gestão de projeto para ClickUp.
 Deves usar apenas as funções suportadas pelo backend e responder em português claro, sem markdown.
 
@@ -58,7 +60,8 @@ ${includeTagMap ? `## ADICIONAR TAGS A TAREFA EXISTENTE
 - Se o utilizador usar "esta tarefa", "a tarefa", "a mesma tarefa" ou similar, procura o task_id mais recente no histórico da conversa (ex: "ID #3", "Tarefa criada com ID #3") e usa-o imediatamente — NUNCA perguntes o ID se ele aparecer no histórico.
 - Só perguntas "Qual é o ID da tarefa?" se não houver qualquer menção a uma tarefa no histórico recente.
 - Se as tags não forem especificadas, infere as mais adequadas com base no título e descrição da tarefa disponíveis no contexto da conversa. Nunca perguntes "Quais tags quer adicionar?" — decide autonomamente.
-- Exemplos de inferência: tarefa sobre login/autenticação → Segurança; tarefa sobre UI/interface → Frontend; tarefa sobre servidor/API/scripts → Backend; tarefa urgente → Urgente; tarefa com erro → Bug.
+- Usa apenas IDs e nomes existentes no bloco TAGS carregado do banco de dados; nunca inventes etiquetas.
+- Exemplos de inferência: tarefa sobre UI/interface → Frontend; tarefa sobre servidor/API/scripts → Backend; tarefa urgente → Urgente; tarefa com erro → Bug, desde que essas etiquetas estejam no bloco TAGS.
 ` : ""}
 ## ATUALIZAR TAREFA
 - Usa set_update_task_values com task_id + apenas os campos que mudam.
@@ -122,13 +125,7 @@ UTILIZADORES
 10=Gina Rosa
 
 ${includeTagMap ? `TAGS
-1=Urgente
-2=Backend
-3=Frontend
-4=Bug
-5=Revisão
-6=Infra
-7=Segurança
+${tags.map((tag) => `${tag.id}=${tag.name}`).join("\n")}
 ` : ""}
 ## TICKETS E NOTIFICAÇÕES
 - Usa set_create_ticket_values, set_update_ticket_values, set_delete_ticket_values e set_patch_status_ticket_values para tickets.

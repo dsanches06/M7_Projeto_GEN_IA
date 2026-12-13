@@ -26,7 +26,7 @@ class TagTaskFunction extends BaseFunction {
             tag_ids: {
               type: "array",
               items: { type: "integer" },
-              description: "Lista de IDs das etiquetas a adicionar (fornecidos pelo utilizador).",
+              description: "IDs reais das etiquetas listadas no contexto do sistema.",
             },
           },
           required: ["task_id", "tag_ids"],
