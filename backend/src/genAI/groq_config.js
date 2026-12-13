@@ -15,7 +15,7 @@ const GROQ_MODEL =
   process.env.GROQ_MODEL ||
   process.env.GROQ_MODEL_NAME ||
   process.env.GROQ_MODEL_DEFAULT ||
-  "openai/gpt-oss-20b";
+  "openai/gpt-oss-120b";
 
 // Coloca GROQ_MODEL como primeiro da fila e remove duplicatas
 const EFFECTIVE_MODEL_QUEUE = [

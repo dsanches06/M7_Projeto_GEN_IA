@@ -1,9 +1,6 @@
 export const MODEL_QUEUE = [
-  "openai/gpt-oss-120b", // preferência inicial (OpenAI)
-  "openai/gpt-oss-20b",  // segunda opção da mesma família
-  "qwen/qwen3-32b",      // alternativa de alta lógica (Alibaba)
-  "groq/compound",       // modelo nativo ultra-rápido (Groq)
-  "groq/compound-mini",  // backup leve de altíssima velocidade (Groq)
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
 ];
 
 // Nível de esforço de raciocínio para modelos OpenAI na Groq (low | medium | high).
